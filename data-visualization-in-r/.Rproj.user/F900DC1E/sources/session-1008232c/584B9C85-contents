@@ -1,0 +1,148 @@
+y = 3+4
+x = y-2
+
+# -------------------------------------------------------------------------
+
+
+x
+
+plot(c(1,2,3),  c(3,4,5))
+
+library(tidyverse)
+
+
+#Various data Structures in R. 
+# Vectors, matrices, Arrays, Data frames, Lists
+
+#import data from various sources : table, excel , csv
+
+
+#read.table(file = "nycflights", header = TRUE)
+#read.csv(file = "data.csv", header = TRUE, sep = " ")
+
+
+
+#write.csv(myfile, "c:\myfiles.csv")
+
+#box plots : min , Q1, median, Q3, max
+
+
+#Data Manipulation n R. 
+
+#dply package is used to transform and summarize tabular data with rows and columns 
+
+#selecet() - selects column vars based on their names(
+#filter() - filter rows based on their values 
+#arrange () - changes the ordering of the rows 
+#summary () - reduces multiple values down to a single summary(
+#mutate () - creates  column that are functions of existing variables
+
+install.packages("dplyr")
+library(dplyr)
+
+install.packages("nycflights13")
+library(nycflights13)
+
+View(flights)
+head(flights)
+
+
+#subset dataset using filter() 
+
+f1 <- filter(flights, month ==7)
+View(f1)
+
+f2= filter (flights, month ==7, day ==3)
+f2 
+View(f2)
+
+
+View(filter(flights, month == 09, day==2, origin =='LGA'))
+
+
+#OR 
+head(flights[flights$month==9 & flights$day ==2 & flights$origin =='LGA'  ,])
+#,,,, needed 
+
+#slice() allows us to select rows by position 
+
+slice (flights,1:5)
+slice (flights, 5: 10)
+
+
+#mutate() is used to add new column 
+
+over_delay= mutate(flights, overall_delay = arr_delay- dep_delay)
+over_delay
+View(over_delay)
+head(over_delay)
+
+
+
+#transmutate(0 function is used to show only new column 
+over_delay = transmute(flights, overall_delay = arr_delay - dep_delay)
+over_delay
+View(over_delay)
+
+
+#summarise () used to find descriptive statistics 
+summarise(flights, avg_air_time = mean(air_time, na.rm = T))
+summarise(flights, tot_air_time = sum(air_time, na.rm = TRUE ))
+summarise(flights, stdev_air_time = sd(air_time, na.rm = TRUE))
+summarise(flights, avg_air_time = mean(air_time, na.rm = TRUE), tot_air_time = sum(air_time, na.rm = TRUE))
+
+
+#group by Calculation using group_by()
+
+#Example 1.
+head(mtcars)
+
+View(mtcars)
+
+by_gear = mtcars |> group_by(gear)
+by_gear
+view(by_gear)
+gear_capacity = transmute(mtcars,  gear_capacity= mean(gear))
+gear_capacity
+View(gear_capacity)
+
+by_weight = mtcars |> group_by(wt)
+by_weight
+
+a= summarise(by_gear, gear1 = sum(gear), gear2 =mean(gear))
+
+mean_cyl = summarise(group_by(mtcars, cyl), mean(gear, na.rm = TRUE))
+
+mean_cyl
+
+b= by_gear |> summarise(gear1= sum(gear), gear2 = mean(gear))
+b
+
+
+#Example 2 
+head(mtcars)
+by_cyl = mtcars |> group_by(cyl)
+by_cyl 
+
+by_cyl |>  summarise(
+  gear = mean(gear), 
+  hp  = mean (hp)
+)
+
+head(by_cyl)
+
+#sample_n()  and sampe_frac for creating samples .... 
+
+sample_n(flights, 15)  #gives 15 random samples 
+sample_frac(flights, 0.4) #returns 40% of the total data 
+
+#arrange() used to sort dataset 
+View(arrange(flights, year, dep_time))
+head(arrange(flights, desc(dep_time)))
+
+
+#Usage of pipe oerator 
+
+df = mtcars 
+df 
+View(df)
