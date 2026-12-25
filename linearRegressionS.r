@@ -397,3 +397,37 @@ colnames(sales)
 colSums(is.na(sales))
 required <- c("impressions", "clicks", "spend",
               "conversions", "revenue")
+correlation_analysis= cor(sales$spend, sales$revenue)
+plot(correlation_analysis)
+
+
+# CORRELATION ANALYSIS
+
+# 1. Select numerical columns
+
+numeric_data <- sales[, c(
+  "impressions",
+  "clicks",
+  "spend",
+  "conversions",
+  "revenue"
+)]
+
+# 2. Calculate correlation matrix
+
+cor_matrix <- cor(numeric_data)
+
+# Display correlation matrix
+
+print(cor_matrix)
+
+# 3. Visualize correlation matrix
+
+heatmap(
+  cor_matrix,
+  main = "Marketing Data Correlation Matrix",
+  col = heat.colors(78),
+  symm = TRUE
+)
+
+
